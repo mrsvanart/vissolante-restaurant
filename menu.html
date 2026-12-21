@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -9,17 +10,22 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&family=Mea+Culpa&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="./css/style.css?v=41">
+    <link rel="stylesheet" href="./css/style.css?v=42">
 </head>
+
 <body>
 
     <a href="./index.html" class="menu-back-fixed" data-i18n="back_home">← Ana Sayfaya Dön</a>
 
     <header class="menu-topbar">
         <a href="./index.html" class="menu-topbar-brand">Vissolante</a>
+
         <div class="menu-wave-bar" aria-hidden="true"></div>
+
         <button type="button" class="lang-switch-btn" id="lang-switch-btn" aria-label="Switch language">EN</button>
+
         <button type="button" class="hamburger-btn" id="hamburger-btn" aria-label="Menüyü Aç" aria-expanded="false" aria-controls="nav-links">☰</button>
+
         <ul class="nav-links" id="nav-links">
             <li><a href="./index.html" data-i18n="nav_home">Ana Sayfa</a></li>
             <li><a href="./menu.html" data-i18n="nav_menu">Menü</a></li>
@@ -30,58 +36,125 @@
     </header>
 
     <main class="content-area menu-page-main">
+
         <div class="menu-header-box">
             <h1 data-i18n="menu_title">Menü</h1>
         </div>
 
+        <!-- Vissolante Tanıtım Görseli -->
+
         <section class="menu-hero-frame-wrap" aria-label="Vissolante Menü Tanıtımı">
             <div class="vissolante-dalga-cerceve">
+
                 <span class="vissolante-halka-3d" aria-hidden="true"></span>
+
                 <figure class="vissolante-cerceve-ic">
                     <img src="./images/m.jpeg" alt="Vissolante menü sunum kapağı" loading="eager">
                 </figure>
+
                 <figcaption data-i18n="hero_caption">Vissolante · Gece Seçkisi</figcaption>
+
             </div>
         </section>
 
+        <!-- Menü Kategori Butonları -->
+
         <div class="menu-tabs" role="tablist" aria-label="Menü Kategorileri">
-            <button type="button" class="menu-tab-btn active" data-image="./images/baslangiclar.jpg" data-fallback="./images/Baslangiclar.jpg" data-label="Başlangıçlar" data-i18n="tab_starters" role="tab" aria-selected="true">Başlangıçlar</button>
-            <button type="button" class="menu-tab-btn" data-image="./images/Arasicaklar.jpg" data-fallback="./images/arasicaklar.jpg" data-label="Ara Sıcaklar" data-i18n="tab_warm_starters" role="tab" aria-selected="false">Ara Sıcaklar</button>
-            <button type="button" class="menu-tab-btn" data-image="./images/anayemekler.jpg" data-fallback="./images/Anayemekler.jpg" data-label="Ana Yemekler" data-i18n="tab_mains" role="tab" aria-selected="false">Ana Yemekler</button>
-            <button type="button" class="menu-tab-btn" data-image="./images/tatlilar.jpg" data-fallback="./images/Tatlilar.jpg" data-label="Tatlılar" data-i18n="tab_desserts" role="tab" aria-selected="false">Tatlılar</button>
-            <button type="button" class="menu-tab-btn" data-image="./images/icecekler.jpg" data-fallback="./images/Icecekler.jpg" data-label="İçecekler & Kokteyller" data-i18n="tab_drinks" role="tab" aria-selected="false">İçecekler & Kokteyller</button>
+
+            <button type="button" class="menu-tab-btn active"
+                data-image="./images/baslangiclar.jpg"
+                data-fallback="./images/Baslangiclar.jpg"
+                data-label="Başlangıçlar"
+                data-i18n="tab_starters"
+                role="tab"
+                aria-selected="true">
+                Başlangıçlar
+            </button>
+
+            <button type="button" class="menu-tab-btn"
+                data-image="./images/Arasicaklar.jpg"
+                data-fallback="./images/arasicaklar.jpg"
+                data-label="Ara Sıcaklar"
+                data-i18n="tab_warm_starters"
+                role="tab"
+                aria-selected="false">
+                Ara Sıcaklar
+            </button>
+
+            <button type="button" class="menu-tab-btn"
+                data-image="./images/anayemekler.jpg"
+                data-fallback="./images/Anayemekler.jpg"
+                data-label="Ana Yemekler"
+                data-i18n="tab_mains"
+                role="tab"
+                aria-selected="false">
+                Ana Yemekler
+            </button>
+
+            <button type="button" class="menu-tab-btn"
+                data-image="./images/tatlilar.jpg"
+                data-fallback="./images/Tatlilar.jpg"
+                data-label="Tatlılar"
+                data-i18n="tab_desserts"
+                role="tab"
+                aria-selected="false">
+                Tatlılar
+            </button>
+
+            <button type="button" class="menu-tab-btn"
+                data-image="./images/icecekler.jpg"
+                data-fallback="./images/Icecekler.jpg"
+                data-label="İçecekler & Kokteyller"
+                data-i18n="tab_drinks"
+                role="tab"
+                aria-selected="false">
+                İçecekler & Kokteyller
+            </button>
+
         </div>
 
+        <!-- Menü Kategori Görseli -->
+
         <section id="menu-vitrin" class="menu-visual-stage" aria-live="polite">
-            <div class="menu-visual-card" style="width:100%; max-width:740px; margin:0 auto; overflow:hidden; border-radius:14px;">
+
+            <div class="menu-visual-card">
+
                 <img
                     id="menu-category-image"
                     src="./images/baslangiclar.jpg"
                     alt="Başlangıçlar menü görseli"
-                    style="display:block; width:100%; max-width:740px; height:420px; max-height:420px; object-fit:cover; object-position:center 20%; margin:0 auto; border-radius:12px;"
                 >
+
             </div>
+
         </section>
 
+        <!-- Gece Seçkisi Galerisi -->
+
         <section class="vissolante-marquee-section" aria-label="Vissolante Seçki Galerisi">
+
             <div class="vissolante-marquee-heading">
                 <h2 data-i18n="marquee_heading">Gece Seçkisi</h2>
             </div>
 
             <div class="vissolante-marquee-viewport">
+
                 <div class="vissolante-marquee-track" id="vissolante-marquee-track">
+
                     <figure class="vissolante-marquee-card">
                         <div class="vissolante-marquee-img-wrap">
                             <img src="./images/Crépuscule Liquide.jpeg" alt="Crépuscule Liquide" loading="eager">
                         </div>
                         <figcaption>Crépuscule Liquide</figcaption>
                     </figure>
+
                     <figure class="vissolante-marquee-card">
                         <div class="vissolante-marquee-img-wrap">
                             <img src="./images/Mirage Ambré.jpeg" alt="Mirage Ambré" loading="eager">
                         </div>
                         <figcaption>Mirage Ambré</figcaption>
                     </figure>
+
                     <figure class="vissolante-marquee-card">
                         <div class="vissolante-marquee-img-wrap">
                             <img src="./images/Aurore Sèche.jpeg" alt="Aurore Sèche" loading="eager">
@@ -90,24 +163,28 @@
                     </figure>
 
                     <!-- Tatlılar Grubu -->
+
                     <figure class="vissolante-marquee-card">
                         <div class="vissolante-marquee-img-wrap">
                             <img src="./images/Songe d’Ivoire.jpeg" alt="Songe d’Ivoire" loading="eager">
                         </div>
                         <figcaption>Songe d’Ivoire</figcaption>
                     </figure>
+
                     <figure class="vissolante-marquee-card">
                         <div class="vissolante-marquee-img-wrap">
                             <img src="./images/Point Zéro.jpeg" alt="Point Zéro" loading="eager">
                         </div>
                         <figcaption>Point Zéro</figcaption>
                     </figure>
+
                     <figure class="vissolante-marquee-card">
                         <div class="vissolante-marquee-img-wrap">
                             <img src="./images/Éclipse Sucrée.jpeg" alt="Éclipse Sucrée" loading="eager">
                         </div>
                         <figcaption>Éclipse Sucrée</figcaption>
                     </figure>
+
                     <figure class="vissolante-marquee-card">
                         <div class="vissolante-marquee-img-wrap">
                             <img src="./images/Dernier Soupir.jpeg" alt="Dernier Soupir" loading="eager">
@@ -116,39 +193,46 @@
                     </figure>
 
                     <!-- Yemekler & Kapanış -->
+
                     <figure class="vissolante-marquee-card">
                         <div class="vissolante-marquee-img-wrap">
                             <img src="./images/Corps de Feu.jpeg" alt="Corps de Feu" loading="eager">
                         </div>
                         <figcaption>Corps de Feu</figcaption>
                     </figure>
+
                     <figure class="vissolante-marquee-card">
                         <div class="vissolante-marquee-img-wrap">
                             <img src="./images/Souveraineté.jpeg" alt="Souveraineté" loading="eager">
                         </div>
                         <figcaption>Souveraineté</figcaption>
                     </figure>
+
                     <figure class="vissolante-marquee-card">
                         <div class="vissolante-marquee-img-wrap">
                             <img src="./images/Rituel d’Automne.jpeg" alt="Rituel d’Automne" loading="eager">
                         </div>
                         <figcaption>Rituel d’Automne</figcaption>
                     </figure>
+
                     <figure class="vissolante-marquee-card">
                         <div class="vissolante-marquee-img-wrap">
                             <img src="./images/Matière Noble.jpeg" alt="Matière Noble" loading="eager">
                         </div>
                         <figcaption>Matière Noble</figcaption>
                     </figure>
+
                     <figure class="vissolante-marquee-card">
                         <div class="vissolante-marquee-img-wrap">
                             <img src="./images/Élixir d’Ombres.jpeg" alt="Élixir d’Ombres" loading="eager">
                         </div>
                         <figcaption>Élixir d’Ombres</figcaption>
                     </figure>
+
                 </div>
             </div>
         </section>
+
     </main>
 
     <hr>
@@ -158,10 +242,13 @@
     </footer>
 
     <script>
+
         (function () {
+
             const STORAGE_KEY = "vissolante_lang";
 
             const dict = {
+
                 tr: {
                     page_title: "Menü — Vissolante",
                     back_home: "← Ana Sayfaya Dön",
@@ -181,6 +268,7 @@
                     alt_suffix: "menü görseli",
                     footer_copy: "© 2026 Vissolante — Tüm hakları saklıdır."
                 },
+
                 en: {
                     page_title: "Menu — Vissolante",
                     back_home: "← Back to Home",
@@ -200,6 +288,7 @@
                     alt_suffix: "menu visual",
                     footer_copy: "© 2026 Vissolante — All rights reserved."
                 }
+
             };
 
             let currentLang = localStorage.getItem(STORAGE_KEY) === "en" ? "en" : "tr";
@@ -213,36 +302,56 @@
             let fadeTimer = null;
 
             function buildSrc(fileName) {
+
                 const cleanPath = (fileName || "").replace(/^\.?\//, "");
-                const finalPath = cleanPath.startsWith("images/") ? cleanPath : "images/" + cleanPath;
+
+                const finalPath = cleanPath.startsWith("images/")
+                    ? cleanPath
+                    : "images/" + cleanPath;
+
                 return "./" + encodeURI(finalPath);
+
             }
 
             function setMenuImage(fileName, label, fallbackName) {
+
                 if (!imageEl) return;
+
                 currentLabel = label || currentLabel;
                 currentFallback = fallbackName || "";
                 triedFallback = false;
+
                 const t = dict[currentLang] || dict.tr;
+
                 imageEl.alt = `${currentLabel} ${t.alt_suffix}`;
 
                 clearTimeout(fadeTimer);
+
                 imageEl.style.opacity = "0.75";
 
                 const nextSrc = buildSrc(fileName);
+
                 fadeTimer = setTimeout(() => {
                     imageEl.src = nextSrc;
                 }, 30);
+
             }
 
             function applyLang(lang) {
+
                 const t = dict[lang] || dict.tr;
+
                 document.documentElement.lang = lang;
                 document.title = t.page_title;
 
                 document.querySelectorAll("[data-i18n]").forEach((el) => {
+
                     const key = el.dataset.i18n;
-                    if (t[key] !== undefined) el.textContent = t[key];
+
+                    if (t[key] !== undefined) {
+                        el.textContent = t[key];
+                    }
+
                 });
 
                 if (imageEl && currentLabel) {
@@ -250,86 +359,152 @@
                 }
 
                 const btn = document.getElementById("lang-switch-btn");
-                if (btn) btn.textContent = lang === "tr" ? "EN" : "TR";
+
+                if (btn) {
+                    btn.textContent = lang === "tr" ? "EN" : "TR";
+                }
+
             }
 
             applyLang(currentLang);
 
             const langBtn = document.getElementById("lang-switch-btn");
+
             if (langBtn) {
+
                 langBtn.addEventListener("click", () => {
+
                     currentLang = currentLang === "tr" ? "en" : "tr";
+
                     localStorage.setItem(STORAGE_KEY, currentLang);
+
                     applyLang(currentLang);
+
                 });
+
             }
 
             const hamburgerBtn = document.getElementById("hamburger-btn");
             const navLinks = document.getElementById("nav-links");
 
             if (hamburgerBtn && navLinks) {
+
                 hamburgerBtn.addEventListener("click", function (e) {
+
                     e.stopPropagation();
+
                     const acikMi = navLinks.classList.toggle("acik");
+
                     hamburgerBtn.setAttribute("aria-expanded", String(acikMi));
+
                 });
 
                 document.addEventListener("click", function (e) {
+
                     if (!navLinks.contains(e.target) && !hamburgerBtn.contains(e.target)) {
+
                         navLinks.classList.remove("acik");
+
                         hamburgerBtn.setAttribute("aria-expanded", "false");
+
                     }
+
                 });
+
             }
 
             if (buttons.length && imageEl) {
+
                 imageEl.addEventListener("load", () => {
                     imageEl.style.opacity = "1";
                 });
 
                 imageEl.addEventListener("error", () => {
+
                     if (!triedFallback && currentFallback) {
+
                         triedFallback = true;
+
                         imageEl.src = buildSrc(currentFallback);
+
                         imageEl.style.opacity = "1";
+
                     } else {
+
                         imageEl.style.opacity = "1";
+
                     }
+
                 });
 
                 buttons.forEach((btn) => {
+
                     btn.addEventListener("click", () => {
+
                         buttons.forEach((b) => {
+
                             b.classList.remove("active");
+
                             b.setAttribute("aria-selected", "false");
+
                         });
+
                         btn.classList.add("active");
+
                         btn.setAttribute("aria-selected", "true");
-                        setMenuImage(btn.dataset.image, btn.dataset.label, btn.dataset.fallback);
+
+                        setMenuImage(
+                            btn.dataset.image,
+                            btn.dataset.label,
+                            btn.dataset.fallback
+                        );
+
                     });
+
                 });
 
                 const activeBtn = buttons.find((b) => b.classList.contains("active")) || buttons[0];
+
                 if (activeBtn) {
-                    setMenuImage(activeBtn.dataset.image, activeBtn.dataset.label, activeBtn.dataset.fallback);
+
+                    setMenuImage(
+                        activeBtn.dataset.image,
+                        activeBtn.dataset.label,
+                        activeBtn.dataset.fallback
+                    );
+
                 }
+
             }
 
             const track = document.getElementById("vissolante-marquee-track");
+
             if (track && !track.dataset.cloned) {
+
                 const originalCards = Array.from(track.children);
+
                 originalCards.forEach((card) => {
+
                     const clone = card.cloneNode(true);
+
                     clone.setAttribute("aria-hidden", "true");
+
                     const img = clone.querySelector("img");
+
                     if (img) img.alt = "";
+
                     track.appendChild(clone);
+
                 });
+
                 track.dataset.cloned = "true";
+
             }
+
         })();
+
     </script>
 
 </body>
 </html>
-
+```
