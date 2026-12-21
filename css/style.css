@@ -684,12 +684,15 @@ main {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
+  align-items: center;
   gap: 12px;
   max-width: 980px;
   margin: 0 auto 44px;
 }
 
 .menu-tab-btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
   background: rgba(92, 20, 36, 0.35);
   color: #f5d78e;
   border: 1px solid rgba(245, 215, 142, 0.4);
@@ -831,7 +834,7 @@ main {
 
 .menu-visual-stage {
   width: 100%;
-  max-width: 680px;
+  max-width: 780px;
   margin: 0 auto;
   display: flex;
   justify-content: center;
@@ -849,18 +852,22 @@ main {
   border: none;
   padding: 0;
   contain: layout style;
-  overflow: visible;
+  overflow: hidden;
+  border-radius: 14px;
 }
 
-.menu-visual-card img {
+.menu-visual-card img,
+#menu-category-image {
   display: block;
-  width: auto;
+  width: 100%;
+  max-width: 740px;
+  max-height: 540px;
   height: auto;
-  max-width: min(92vw, 640px);
-  max-height: 680px;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center 20%;
   border-radius: 12px;
   margin: 0 auto;
+  opacity: 1 !important;
   transform: translate3d(0, 0, 0) scale(1);
   transform-origin: center center;
   backface-visibility: hidden;
@@ -875,10 +882,7 @@ main {
 }
 
 .menu-image-status {
-  margin-top: 12px;
-  text-align: center;
-  color: #f5d78e;
-  font-size: 0.92rem;
+  display: none !important;
 }
 
 /* Menü Listeleri (JS'siz Statik Kart Gridi) */
@@ -1556,8 +1560,8 @@ main {
 
 @keyframes vissolanteYatayHalkaC {
   0% { transform: rotateX(18deg) rotateY(-28deg) rotateZ(0deg); }
-  50% { transform: rotateX(18deg) rotateY(332deg) rotateZ(360deg); }
-  100% { transform: rotateX(18deg) rotateY(692deg) rotateZ(720deg); }
+  50% { transform: rotateX(18deg) rotateY(152deg) rotateZ(180deg); }
+  100% { transform: rotateX(18deg) rotateY(332deg) rotateZ(360deg); }
 }
 
 @keyframes vissolanteMarqueeSola {
@@ -1565,120 +1569,36 @@ main {
   100% { transform: translate3d(-50%, 0, 0); }
 }
 
-/* 11. Dil Geçiş Butonu (TR / EN) */
-.lang-switch-btn {
-  position: absolute;
-  right: calc(5% + 58px);
-  top: 50%;
-  transform: translateY(-50%);
-  background: rgba(29, 1, 7, 0.75);
-  color: #f5d78e;
-  border: 1px solid rgba(245, 215, 142, 0.55);
-  border-radius: 8px;
-  padding: 7px 12px;
-  font-family: "IBM Plex Serif", Georgia, serif;
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  cursor: pointer;
-  z-index: 1400;
-  transition: background-color 0.25s ease, color 0.25s ease;
-}
+/* 11. Duyarlı Kurallar */
+@media (max-width: 768px) {
+  .menu-tabs {
+    gap: 8px;
+  }
 
-.lang-switch-btn:hover {
-  background: #f5d78e;
-  color: #1d0107;
-}
+  .menu-tab-btn {
+    padding: 10px 16px;
+    font-size: 0.88rem;
+  }
 
-.menu-topbar .lang-switch-btn {
-  top: 24px;
-  right: calc(5% + 58px);
-  transform: none;
-}
+  .menu-visual-card img,
+  #menu-category-image {
+    max-height: 360px;
+  }
 
-/* 12. ID & Özellik Seçicileri (Final Kriterleri) */
-#ust-menu {
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
-}
-
-#menu-vitrin {
-  position: relative;
-}
-
-#rezervasyon-formu [required],
-#iletisim-formu [required] {
-  border-color: rgba(245, 215, 142, 0.55);
-}
-
-input[type="email"]:focus,
-input[type="tel"]:focus,
-input[type="date"]:focus {
-  box-shadow: 0 0 0 2px rgba(245, 215, 142, 0.22);
-}
-
-/* 13. Duyarlılık (Responsive) */
-@media (max-width: 1100px) {
-  .container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .res-grid { grid-template-columns: 1fr; }
-}
-
-@media (max-width: 820px) {
   .container,
+  .res-grid,
   .contact-grid,
   .about-info-strip,
-  .about-metrics { grid-template-columns: 1fr; }
-  .imza-yemek-kart { flex-direction: column; }
+  .about-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .imza-yemek-kart {
+    flex-direction: column;
+  }
+
   .yemek-gorsel-kapsayici,
-  .yemek-detay { width: 100%; }
-  .yemek-gorsel-kapsayici { height: 260px; }
-  .yemek-detay { padding: 28px 24px; }
-  .res-row-2 { grid-template-columns: 1fr; }
-  .about-single-block { padding: 32px 22px; }
-}
-
-.menu-image-status {
-    display: none !important;
-}
-
-.menu-visual-card {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-}
-
-#menu-category-image {
-    display: block;
-    max-width: 100%;
-    height: auto;
-    opacity: 1 !important;
-}
-.menu-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-}
-
-.menu-tab-btn {
-    flex: 0 0 auto;
-    white-space: nowrap;
-}
-
-.menu-visual-card {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    border-radius: 14px;
-}
-
-#menu-category-image {
+  .yemek-detay {
     width: 100%;
-    height: auto;
-    max-height: 520px;
-    object-fit: cover;
-    object-position: center 20%;
-    display: block;
+  }
 }
