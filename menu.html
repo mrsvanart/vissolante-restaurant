@@ -56,7 +56,6 @@
         <section id="menu-vitrin" class="menu-visual-stage" aria-live="polite">
             <div class="menu-visual-card">
                 <img id="menu-category-image" src="./images/m.jpeg" alt="Menü görseli">
-                <p id="menu-image-status" class="menu-image-status" hidden></p>
             </div>
         </section>
 
@@ -177,7 +176,7 @@
                     tab_drinks: "İçecekler & Kokteyller",
                     marquee_heading: "Gece Seçkisi",
                     alt_suffix: "menü görseli",
-                    not_found: "Görsel bulunamadı: {file} — Dosyanın images/ klasöründe olduğundan emin ol.",
+                    not_found: "",
                     footer_copy: "© 2026 Vissolante — Tüm hakları saklıdır."
                 },
                 en: {
@@ -197,7 +196,7 @@
                     tab_drinks: "Drinks & Cocktails",
                     marquee_heading: "Night Selection",
                     alt_suffix: "menu visual",
-                    not_found: "Image not found: {file} — Make sure the file is inside the images/ folder.",
+                    not_found: "",
                     footer_copy: "© 2026 Vissolante — All rights reserved."
                 }
             };
@@ -206,11 +205,9 @@
 
             const buttons = Array.from(document.querySelectorAll(".menu-tab-btn"));
             const imageEl = document.getElementById("menu-category-image");
-            const statusEl = document.getElementById("menu-image-status");
 
             let currentFileName = "";
             let currentLabel = "";
-            let hasError = false;
             let fadeTimer = null;
             let triedFallback = false;
 
@@ -221,13 +218,11 @@
             }
 
             function setMenuImage(fileName, label) {
-                if (!imageEl || !statusEl) return;
+                if (!imageEl) return;
                 currentFileName = fileName;
                 currentLabel = label;
-                hasError = false;
                 triedFallback = false;
-                statusEl.hidden = true;
-                statusEl.textContent = "";
+                imageEl.style.display = "";
                 const t = dict[currentLang] || dict.tr;
                 imageEl.alt = `${label} ${t.alt_suffix}`;
 
@@ -247,15 +242,11 @@
 
                 document.querySelectorAll("[data-i18n]").forEach((el) => {
                     const key = el.dataset.i18n;
-                    if (t[key]) el.textContent = t[key];
+                    if (t[key] !== undefined) el.textContent = t[key];
                 });
 
                 if (imageEl && currentLabel) {
                     imageEl.alt = `${currentLabel} ${t.alt_suffix}`;
-                }
-
-                if (statusEl && hasError && currentFileName) {
-                    statusEl.textContent = t.not_found.replace("{file}", currentFileName);
                 }
 
                 const btn = document.getElementById("lang-switch-btn");
@@ -291,24 +282,19 @@
                 });
             }
 
-            if (buttons.length && imageEl && statusEl) {
+            if (buttons.length && imageEl) {
                 imageEl.addEventListener("load", () => {
-                    hasError = false;
+                    imageEl.style.display = "";
                     imageEl.style.opacity = "1";
                 });
 
                 imageEl.addEventListener("error", () => {
-                    hasError = true;
-                    const t = dict[currentLang] || dict.tr;
-                    statusEl.hidden = false;
-                    statusEl.textContent = t.not_found.replace("{file}", currentFileName);
-
                     if (!triedFallback && imageEl.getAttribute("src") !== FALLBACK_SRC) {
                         triedFallback = true;
                         imageEl.src = FALLBACK_SRC;
-                        imageEl.style.opacity = "0.85";
+                        imageEl.style.opacity = "1";
                     } else {
-                        imageEl.style.opacity = "0.35";
+                        imageEl.style.display = "none";
                     }
                 });
 
@@ -345,5 +331,3 @@
 
 </body>
 </html>
-
-
