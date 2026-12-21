@@ -1653,3 +1653,32 @@ input[type="date"]:focus {
     height: auto;
     opacity: 1 !important;
 }
+.menu-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.menu-tab-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+
+.menu-visual-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 14px;
+}
+
+#menu-category-image {
+    width: 100%;
+    height: auto;
+    max-height: 520px;
+    object-fit: cover;
+    object-position: center 20%;
+    display: block;
+}
