@@ -832,53 +832,46 @@ main {
   z-index: 6;
 }
 
+section#menu-vitrin,
 .menu-visual-stage {
-  width: 100%;
-  max-width: 780px;
-  margin: 0 auto;
+  width: 100% !important;
+  max-width: 560px !important;
+  margin: 24px auto !important;
   display: flex;
   justify-content: center;
   align-items: center;
-  contain: layout style;
-  overflow: visible;
+  overflow: hidden !important;
 }
 
 .menu-visual-card {
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 100%;
+  width: 100% !important;
+  max-width: 560px !important;
+  height: 360px !important;
+  max-height: 360px !important;
   background: transparent;
-  border: none;
+  border: 1px solid rgba(245, 215, 142, 0.3);
   padding: 0;
-  contain: layout style;
-  overflow: hidden;
+  overflow: hidden !important;
   border-radius: 14px;
 }
 
 .menu-visual-card img,
 #menu-category-image {
-  display: block;
-  width: 100%;
-  max-width: 740px;
-  max-height: 540px;
-  height: auto;
-  object-fit: cover;
-  object-position: center 20%;
+  display: block !important;
+  width: 100% !important;
+  max-width: 560px !important;
+  height: 360px !important;
+  max-height: 360px !important;
+  object-fit: cover !important;
+  object-position: center 20% !important;
   border-radius: 12px;
-  margin: 0 auto;
+  margin: 0 auto !important;
   opacity: 1 !important;
-  transform: translate3d(0, 0, 0) scale(1);
-  transform-origin: center center;
-  backface-visibility: hidden;
-  will-change: transform;
-  animation: vissolanteMenuGorselHareket 12s ease-in-out infinite alternate;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
-}
-
-.menu-visual-card:hover img {
-  animation-play-state: paused;
-  transform: translate3d(0, 0, 0) scale(1.03);
+  transform: none !important;
+  animation: none !important;
 }
 
 .menu-image-status {
@@ -1580,9 +1573,18 @@ main {
     font-size: 0.88rem;
   }
 
+  section#menu-vitrin,
+  .menu-visual-stage,
+  .menu-visual-card {
+    max-width: 100% !important;
+    height: 280px !important;
+    max-height: 280px !important;
+  }
+
   .menu-visual-card img,
   #menu-category-image {
-    max-height: 360px;
+    height: 280px !important;
+    max-height: 280px !important;
   }
 
   .container,
@@ -1603,8 +1605,3 @@ main {
   }
 }
 
-.menu-visual-card img {
-    max-height: 400px !important;
-    width: auto !important;
-    max-width: 100% !important;
-    object-fit: contain !important;
