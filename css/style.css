@@ -1635,3 +1635,21 @@ input[type="date"]:focus {
   .res-row-2 { grid-template-columns: 1fr; }
   .about-single-block { padding: 32px 22px; }
 }
+
+.menu-image-status {
+    display: none !important;
+}
+
+.menu-visual-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+#menu-category-image {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    opacity: 1 !important;
+}
