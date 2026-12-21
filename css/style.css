@@ -1605,3 +1605,39 @@ section#menu-vitrin,
   }
 }
 
+
+/* MENÜ GÖRSELİ BOYUT DÜZELTMESİ */
+
+body .content-area #menu-vitrin.menu-visual-stage {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+    max-width: 560px !important;
+    margin: 24px auto 38px !important;
+    overflow: hidden !important;
+}
+
+body .content-area #menu-vitrin .menu-visual-card {
+    width: 100% !important;
+    max-width: 560px !important;
+    height: 360px !important;
+    max-height: 360px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    border-radius: 14px !important;
+}
+
+body .content-area #menu-vitrin #menu-category-image {
+    display: block !important;
+    width: 100% !important;
+    max-width: 560px !important;
+    height: 360px !important;
+    max-height: 360px !important;
+    object-fit: cover !important;
+    object-position: center 20% !important;
+    margin: 0 auto !important;
+    transform: none !important;
+    animation: none !important;
+}
