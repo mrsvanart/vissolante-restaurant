@@ -38,24 +38,23 @@
             <div class="vissolante-dalga-cerceve">
                 <span class="vissolante-halka-3d" aria-hidden="true"></span>
                 <figure class="vissolante-cerceve-ic">
-                    <img src="./images/m.jpeg" alt="Vissolante menü sunum kapağı" loading="eager" onerror="this.style.display='none'">
+                    <img src="./images/m.jpeg" alt="Vissolante menü sunum kapağı" loading="eager">
                 </figure>
                 <figcaption data-i18n="hero_caption">Vissolante · Gece Seçkisi</figcaption>
             </div>
         </section>
 
         <div class="menu-tabs" role="tablist" aria-label="Menü Kategorileri">
-            <!-- Repodaki gerçek dosya adlarıyla birebir eşleştir -->
-            <button type="button" class="menu-tab-btn active" data-image="images/baslangiclar.jpg" data-label="Başlangıçlar" data-i18n="tab_starters" role="tab" aria-selected="true">Başlangıçlar</button>
-            <button type="button" class="menu-tab-btn" data-image="images/arasicaklar.jpg" data-label="Ara Sıcaklar" data-i18n="tab_warm_starters" role="tab" aria-selected="false">Ara Sıcaklar</button>
-            <button type="button" class="menu-tab-btn" data-image="images/anayemekler.jpg" data-label="Ana Yemekler" data-i18n="tab_mains" role="tab" aria-selected="false">Ana Yemekler</button>
-            <button type="button" class="menu-tab-btn" data-image="images/tatlilar.jpg" data-label="Tatlılar" data-i18n="tab_desserts" role="tab" aria-selected="false">Tatlılar</button>
-            <button type="button" class="menu-tab-btn" data-image="images/icecekler.jpg" data-label="İçecekler & Kokteyller" data-i18n="tab_drinks" role="tab" aria-selected="false">İçecekler & Kokteyller</button>
+            <button type="button" class="menu-tab-btn active" data-image="./images/baslangiclar.jpg" data-label="Başlangıçlar" data-i18n="tab_starters" role="tab" aria-selected="true">Başlangıçlar</button>
+            <button type="button" class="menu-tab-btn" data-image="./images/arasicaklar.jpg" data-label="Ara Sıcaklar" data-i18n="tab_warm_starters" role="tab" aria-selected="false">Ara Sıcaklar</button>
+            <button type="button" class="menu-tab-btn" data-image="./images/anayemekler.jpg" data-label="Ana Yemekler" data-i18n="tab_mains" role="tab" aria-selected="false">Ana Yemekler</button>
+            <button type="button" class="menu-tab-btn" data-image="./images/tatlilar.jpg" data-label="Tatlılar" data-i18n="tab_desserts" role="tab" aria-selected="false">Tatlılar</button>
+            <button type="button" class="menu-tab-btn" data-image="./images/icecekler.jpg" data-label="İçecekler & Kokteyller" data-i18n="tab_drinks" role="tab" aria-selected="false">İçecekler & Kokteyller</button>
         </div>
 
         <section id="menu-vitrin" class="menu-visual-stage" aria-live="polite">
             <div class="menu-visual-card">
-                <img id="menu-category-image" src="./images/m.jpeg" alt="Menü görseli">
+                <img id="menu-category-image" src="./images/baslangiclar.jpg" alt="Başlangıçlar menü görseli">
             </div>
         </section>
 
@@ -156,7 +155,6 @@
     <script>
         (function () {
             const STORAGE_KEY = "vissolante_lang";
-            const FALLBACK_SRC = "./images/m.jpeg";
 
             const dict = {
                 tr: {
@@ -176,7 +174,6 @@
                     tab_drinks: "İçecekler & Kokteyller",
                     marquee_heading: "Gece Seçkisi",
                     alt_suffix: "menü görseli",
-                    not_found: "",
                     footer_copy: "© 2026 Vissolante — Tüm hakları saklıdır."
                 },
                 en: {
@@ -196,7 +193,6 @@
                     tab_drinks: "Drinks & Cocktails",
                     marquee_heading: "Night Selection",
                     alt_suffix: "menu visual",
-                    not_found: "",
                     footer_copy: "© 2026 Vissolante — All rights reserved."
                 }
             };
@@ -206,10 +202,8 @@
             const buttons = Array.from(document.querySelectorAll(".menu-tab-btn"));
             const imageEl = document.getElementById("menu-category-image");
 
-            let currentFileName = "";
-            let currentLabel = "";
+            let currentLabel = "Başlangıçlar";
             let fadeTimer = null;
-            let triedFallback = false;
 
             function buildSrc(fileName) {
                 const cleanPath = (fileName || "").replace(/^\.?\//, "");
@@ -219,20 +213,17 @@
 
             function setMenuImage(fileName, label) {
                 if (!imageEl) return;
-                currentFileName = fileName;
-                currentLabel = label;
-                triedFallback = false;
-                imageEl.style.display = "";
+                currentLabel = label || currentLabel;
                 const t = dict[currentLang] || dict.tr;
-                imageEl.alt = `${label} ${t.alt_suffix}`;
+                imageEl.alt = `${currentLabel} ${t.alt_suffix}`;
 
                 clearTimeout(fadeTimer);
-                imageEl.style.opacity = "0.4";
+                imageEl.style.opacity = "0.6";
 
                 const nextSrc = buildSrc(fileName);
                 fadeTimer = setTimeout(() => {
                     imageEl.src = nextSrc;
-                }, 50);
+                }, 40);
             }
 
             function applyLang(lang) {
@@ -284,18 +275,11 @@
 
             if (buttons.length && imageEl) {
                 imageEl.addEventListener("load", () => {
-                    imageEl.style.display = "";
                     imageEl.style.opacity = "1";
                 });
 
                 imageEl.addEventListener("error", () => {
-                    if (!triedFallback && imageEl.getAttribute("src") !== FALLBACK_SRC) {
-                        triedFallback = true;
-                        imageEl.src = FALLBACK_SRC;
-                        imageEl.style.opacity = "1";
-                    } else {
-                        imageEl.style.display = "none";
-                    }
+                    imageEl.style.opacity = "1";
                 });
 
                 buttons.forEach((btn) => {
@@ -311,7 +295,9 @@
                 });
 
                 const activeBtn = buttons.find((b) => b.classList.contains("active")) || buttons[0];
-                setMenuImage(activeBtn.dataset.image, activeBtn.dataset.label);
+                if (activeBtn) {
+                    setMenuImage(activeBtn.dataset.image, activeBtn.dataset.label);
+                }
             }
 
             const track = document.getElementById("vissolante-marquee-track");
