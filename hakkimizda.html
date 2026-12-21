@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hakkımızda — Vissolante</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&family=Mea+Culpa&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css?v=39">
+</head>
+<body>
+
+    <a href="./index.html" class="menu-back-fixed" data-i18n="back_home">← Ana Sayfaya Dön</a>
+
+    <header class="menu-topbar">
+        <a href="./index.html" class="menu-topbar-brand">Vissolante</a>
+        <div class="menu-wave-bar" aria-hidden="true"></div>
+        <button type="button" class="lang-switch-btn" id="lang-switch-btn" aria-label="Switch language">EN</button>
+        <button type="button" class="hamburger-btn" id="hamburger-btn" aria-label="Menüyü Aç" aria-expanded="false" aria-controls="nav-links">☰</button>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="./index.html" data-i18n="nav_home">Ana Sayfa</a></li>
+            <li><a href="./menu.html" data-i18n="nav_menu">Menü</a></li>
+            <li><a href="./rezervasyon.html" data-i18n="nav_res">Rezervasyon</a></li>
+            <li><a href="./hakkimizda.html" data-i18n="nav_about">Hakkımızda</a></li>
+            <li><a href="./iletisim.html" data-i18n="nav_contact">İletişim</a></li>
+        </ul>
+    </header>
+
+    <main class="content-area about-page-main">
+        <div class="menu-header-box">
+            <h1 data-i18n="about_title">Hakkımızda</h1>
+        </div>
+                <section class="about-single-block">
+            <p class="about-lead" data-i18n="about_lead">Vissolante, masaya oturduğunuzda kaliteyi ve atmosferi bir arada toplayan benzersiz bir deneyim sunması için kurulmuştur.</p>
+            <p data-i18n="about_body">2000 yılından bu yana süregelen köklü geleneğimizle saray asaletini, ağırbaşlı servisi ve aceleye gelmeyen mutfağı bugüne taşıyoruz.</p>
+            <p data-i18n="about_heritage">Yıllar içinde değişen trendlerin ötesinde kalan bu çizgide; her ayrıntı ölçülü bir zarafetle, masadaki sessiz uyumu bozmayan yüksek hizmet kalitesiyle ve yalnızca Cuma gecelerine ayrılan özel ritimle buluşur.</p>
+            <p data-i18n="about_craft">Beşiktaş’taki üç katlı binamızda salonun ağırbaşlılığı, üst kattaki barın geceye eşlik eden sıcaklığı ve terasın şehirle kurduğu mesafe birbirini tamamlar; servisimiz de gösterişten çok zamanlamaya ve dikkate yaslanır.</p>
+
+
+        
+                <div class="about-metric"><strong>2000</strong><span data-i18n="metric_founded">Kuruluş</span></div>
+                <div class="about-metric"><strong data-i18n="metric_floors_val">3 Kat</strong><span data-i18n="metric_floors_lbl">Salon, Üst Bar & Teras</span></div>
+                <div class="about-metric"><strong data-i18n="metric_friday_val">Cuma</strong><span data-i18n="metric_friday_lbl">Tek Gece Ritmi</span></div>
+            </div>
+
+            <ul class="about-highlights">
+                <li data-i18n="hl_1">Yalnızca Cuma günleri 20:00 – 04:00 arası gece seçkisi</li>
+                <li data-i18n="hl_2">Üç katlı salon, üst kat bar ve gece terası kurgusu</li>
+                <li data-i18n="hl_3">Akşam şıklığı ve koyu tonlar öncelikli salon atmosferi</li>
+            </ul>
+
+            <div class="about-chef-note">
+                <p><em data-i18n="chef_quote">“Aceleyle pişen hiçbir tabak masanın hafızasına girmez.”</em></p>
+                <span class="about-signature" data-i18n="chef_sig">Vissolante Mutfağı</span>
+            </div>
+        </section>
+
+        <section class="about-gallery-section">
+            <div class="about-gallery-grid">
+                <figure class="about-figure">
+                    <img src="./images/bar.jpg" alt="Vissolante üst kat bar" loading="eager">
+                    <figcaption data-i18n="cap_bar">Üst Kat · Kadeh & Bar Bölümü</figcaption>
+                </figure>
+                <figure class="about-figure">
+                    <img src="./images/heykeller.jpg" alt="Vissolante heykel galerisi" loading="eager">
+                    <figcaption data-i18n="cap_sculptures">Galeri · Heykeller</figcaption>
+                </figure>
+                <figure class="about-figure">
+                    <img src="./images/teras.jpg" alt="Vissolante gece terası" loading="eager">
+                    <figcaption data-i18n="cap_terrace">Teras · Açık Hava & Şehir Manzarası</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="about-info-strip">
+            <article class="about-info-card">
+                <h2 data-i18n="hours_title">Çalışma Saatleri</h2>
+                <p data-i18n-html="hours_desc">Sadece Cuma: <strong>20:00 – 04:00</strong><br>Diğer günler: Kapalı</p>
+            </article>
+            <article class="about-info-card">
+                <h2 data-i18n="dress_title">Kıyafet Kuralı</h2>
+                <p data-i18n="dress_desc">Akşam şıklığı ve koyu tonlar tercih edilir.</p>
+            </article>
+        </section>
+
+        <div class="about-cta-row">
+            <a href="./menu.html" class="about-btn about-btn-secondary" data-i18n="cta_menu">Menüyü İncele</a>
+            <a href="./rezervasyon.html" class="about-btn about-btn-primary" data-i18n="cta_res">Rezervasyon Yap</a>
+        </div>
+    </main>
+
+    <hr>
+
+    <footer>
+        <p data-i18n="footer_copy">© 2026 Vissolante — Tüm hakları saklıdır.</p>
+    </footer>
+
+    <script>
+      const hamburgerBtn = document.getElementById("hamburger-btn");
+      const navLinks = document.getElementById("nav-links");
+
+      if (hamburgerBtn && navLinks) {
+        hamburgerBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const acikMi = navLinks.classList.toggle("acik");
+          hamburgerBtn.setAttribute("aria-expanded", String(acikMi));
+        });
+
+        document.addEventListener("click", (e) => {
+          if (!navLinks.contains(e.target) && !hamburgerBtn.contains(e.target)) {
+            navLinks.classList.remove("acik");
+            hamburgerBtn.setAttribute("aria-expanded", "false");
+          }
+        });
+      }
+
+      (function () {
+        const STORAGE_KEY = "vissolante_lang";
+        const dict = {
+          tr: {
+            page_title: "Hakkımızda — Vissolante",
+            back_home: "← Ana Sayfaya Dön",
+            nav_home: "Ana Sayfa",
+            nav_menu: "Menü",
+            nav_res: "Rezervasyon",
+            nav_about: "Hakkımızda",
+            nav_contact: "İletişim",
+            about_title: "Hakkımızda",
+            about_lead: "Vissolante, masaya oturduğunuzda kaliteyi ve atmosferi bir arada toplayan benzersiz bir deneyim sunması için kurulmuştur.",
+            about_body: "Saray asaletini, ağırbaşlı servisi ve aceleye gelmeyen mutfağı bugüne taşıyoruz.",
+            metric_founded: "Kuruluş",
+            metric_floors_val: "3 Kat",
+            metric_floors_lbl: "Salon, Üst Bar & Teras",
+            metric_friday_val: "Cuma",
+            metric_friday_lbl: "Tek Gece Ritmi",
+            hl_1: "Yalnızca Cuma günleri 20:00 – 04:00 arası gece seçkisi",
+            hl_2: "Üç katlı salon, üst kat bar ve gece terası kurgusu",
+            hl_3: "Akşam şıklığı ve koyu tonlar öncelikli salon atmosferi",
+            chef_quote: "“Aceleyle pişen hiçbir tabak masanın hafızasına girmez.”",
+            chef_sig: "Vissolante Mutfağı",
+            cap_bar: "Üst Kat · Kadeh & Bar Bölümü",
+            cap_sculptures: "Galeri · Heykeller",
+            cap_terrace: "Teras · Açık Hava & Şehir Manzarası",
+            hours_title: "Çalışma Saatleri",
+            hours_desc: "Sadece Cuma: <strong>20:00 – 04:00</strong><br>Diğer günler: Kapalı",
+            dress_title: "Kıyafet Kuralı",
+            dress_desc: "Akşam şıklığı ve koyu tonlar tercih edilir.",
+            cta_menu: "Menüyü İncele",
+            cta_res: "Rezervasyon Yap",
+            footer_copy: "© 2026 Vissolante — Tüm hakları saklıdır."
+          },
+          en: {
+            page_title: "About Us — Vissolante",
+            back_home: "← Back to Home",
+            nav_home: "Home",
+            nav_menu: "Menu",
+            nav_res: "Reservations",
+            nav_about: "About Us",
+            nav_contact: "Contact",
+            about_title: "About Us",
+            about_lead: "Vissolante was founded to offer a singular experience where quality and atmosphere meet the moment you take your seat.",
+            about_body: "We bring palace poise, unhurried hospitality, and deliberate gastronomy into the present.",
+            metric_founded: "Founded",
+            metric_floors_val: "3 Floors",
+            metric_floors_lbl: "Dining Room, Upper Bar & Terrace",
+            metric_friday_val: "Fridays",
+            metric_friday_lbl: "Single-Night Rhythm",
+            hl_1: "Late-night selection exclusively on Fridays, 20:00 – 04:00",
+            hl_2: "Three-level dining room, upper bar, and night terrace",
+            hl_3: "Evening elegance and dark tones at the heart of the room",
+            chef_quote: "“No dish cooked in haste ever stays in the table’s memory.”",
+            chef_sig: "Vissolante Kitchen",
+            cap_bar: "Upper Level · Glass & Bar Lounge",
+            cap_sculptures: "Gallery · Sculptures",
+            cap_terrace: "Terrace · Open Air & City Views",
+            hours_title: "Opening Hours",
+            hours_desc: "Fridays only: <strong>20:00 – 04:00</strong><br>Other days: Closed",
+            dress_title: "Dress Code",
+            dress_desc: "Evening elegance and dark tones are preferred.",
+            cta_menu: "Explore Menu",
+            cta_res: "Book a Table",
+            footer_copy: "© 2026 Vissolante — All rights reserved."
+          }
+        };
+
+        let current = localStorage.getItem(STORAGE_KEY) === "en" ? "en" : "tr";
+
+        function applyLang(lang) {
+          const t = dict[lang] || dict.tr;
+          document.documentElement.lang = lang;
+          document.title = t.page_title;
+
+          document.querySelectorAll("[data-i18n]").forEach((el) => {
+            const key = el.dataset.i18n;
+            if (t[key]) el.textContent = t[key];
+          });
+
+          document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+            const key = el.dataset.i18nHtml;
+            if (t[key]) el.innerHTML = t[key];
+          });
+
+          const btn = document.getElementById("lang-switch-btn");
+          if (btn) btn.textContent = lang === "tr" ? "EN" : "TR";
+        }
+
+        applyLang(current);
+
+        const langBtn = document.getElementById("lang-switch-btn");
+        if (langBtn) {
+          langBtn.addEventListener("click", () => {
+            current = current === "tr" ? "en" : "tr";
+            localStorage.setItem(STORAGE_KEY, current);
+            applyLang(current);
+          });
+        }
+      })();
+    </script>
+
+</body>
+</html>
+
+

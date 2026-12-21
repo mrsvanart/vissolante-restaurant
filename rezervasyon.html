@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rezervasyon — Vissolante</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&family=Mea+Culpa&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./css/style.css?v=39">
+</head>
+<body>
+
+    <a href="./index.html" class="menu-back-fixed" data-i18n="back_home">← Ana Sayfaya Dön</a>
+
+    <header class="menu-topbar">
+        <a href="./index.html" class="menu-topbar-brand">Vissolante</a>
+        <div class="menu-wave-bar" aria-hidden="true"></div>
+        <button type="button" class="lang-switch-btn" id="lang-switch-btn" aria-label="Switch language">EN</button>
+        <button type="button" class="hamburger-btn" id="hamburger-btn" aria-label="Menüyü Aç" aria-expanded="false" aria-controls="nav-links">☰</button>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="./index.html" data-i18n="nav_home">Ana Sayfa</a></li>
+            <li><a href="./menu.html" data-i18n="nav_menu">Menü</a></li>
+            <li><a href="./rezervasyon.html" data-i18n="nav_res">Rezervasyon</a></li>
+            <li><a href="./hakkimizda.html" data-i18n="nav_about">Hakkımızda</a></li>
+            <li><a href="./iletisim.html" data-i18n="nav_contact">İletişim</a></li>
+        </ul>
+    </header>
+
+    <main class="content-area res-page-main">
+        <div class="menu-header-box">
+            <h1 data-i18n="res_title">Rezervasyon</h1>
+            <p class="res-subtitle" data-i18n="res_subtitle">Vissolante yalnızca Cuma günleri 20:00 – 04:00 saatleri arasında açıktır. Son masa rezervasyonu 02:30’dur.</p>
+        </div>
+
+        <section class="res-grid">
+            <form id="rezervasyon-formu" class="res-card res-form-card" novalidate>
+                <div class="res-block">
+                    <span class="res-label" data-i18n="lbl_guests">Kişi Sayısı</span>
+                    <div class="res-pill-group" id="guest-pills">
+                        <button type="button" class="res-pill" data-guests="2" data-i18n="guest_2">2 Kişi</button>
+                        <button type="button" class="res-pill active" data-guests="4" data-i18n="guest_4">4 Kişi</button>
+                        <button type="button" class="res-pill" data-guests="6" data-i18n="guest_6">6 Kişi</button>
+                        <button type="button" class="res-pill" data-guests="8+" data-i18n="guest_8">8+ VIP</button>
+                    </div>
+                </div>
+
+                <div class="res-row-2">
+                    <div class="res-field">
+                        <label for="res-date" data-i18n="lbl_date">Tarih (Yalnızca Cuma)</label>
+                        <select id="res-date" required></select>
+                    </div>
+                    <div class="res-field">
+                        <label for="res-time" data-i18n="lbl_time">Saat</label>
+                        <select id="res-time">
+                            <option value="20:00" selected>20:00</option>
+                            <option value="20:30">20:30</option>
+                            <option value="21:00">21:00</option>
+                            <option value="21:30">21:30</option>
+                            <option value="22:00">22:00</option>
+                            <option value="22:30">22:30</option>
+                            <option value="23:00">23:00</option>
+                            <option value="23:30">23:30</option>
+                            <option value="00:00">00:00</option>
+                            <option value="00:30">00:30</option>
+                            <option value="01:00">01:00</option>
+                            <option value="01:30">01:30</option>
+                            <option value="02:00">02:00</option>
+                            <option value="02:30">02:30</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="res-block">
+                    <span class="res-label" data-i18n="lbl_zone">Alan Tercihi</span>
+                    <div class="res-pill-group" id="zone-pills">
+                        <button type="button" class="res-pill active" data-zone="Ana Salon" data-i18n="zone_main">Ana Salon</button>
+                        <button type="button" class="res-pill" data-zone="Teras" data-i18n="zone_terrace">Teras</button>
+                        <button type="button" class="res-pill" data-zone="VIP Loca" data-i18n="zone_vip">VIP Loca</button>
+                    </div>
+                </div>
+
+                <div class="res-row-2">
+                    <div class="res-field">
+                        <label for="res-name" data-i18n="lbl_name">Ad Soyad</label>
+                        <input type="text" id="res-name" data-i18n-placeholder="ph_name" placeholder="Örn. Aylin Kaya" required>
+                    </div>
+                    <div class="res-field">
+                        <label for="res-phone" data-i18n="lbl_phone">Telefon</label>
+                        <input type="tel" id="res-phone" placeholder="05xx xxx xx xx" required>
+                    </div>
+                </div>
+
+                <div class="res-field">
+                    <label for="res-note" data-i18n="lbl_note">Özel Not (Alerji, kutlama)</label>
+                    <textarea id="res-note" rows="3" data-i18n-placeholder="ph_note" placeholder="İsteğe bağlı notunuz..."></textarea>
+                </div>
+
+                <button type="submit" class="res-submit-btn" data-i18n="btn_submit">Rezervasyon Talebi Oluştur</button>
+                <p id="res-error" class="res-error" hidden></p>
+            </form>
+
+            <aside class="res-card res-summary-card">
+                <span class="sef-etiket" data-i18n="sum_tag">Seçim Özeti</span>
+                <h2 data-i18n="sum_heading">Masa Bilgileri</h2>
+
+                <dl class="res-summary-list">
+                    <div>
+                        <dt data-i18n="sum_lbl_guests">Misafir</dt>
+                        <dd id="sum-guests">4 Kişi</dd>
+                    </div>
+                    <div>
+                        <dt data-i18n="sum_lbl_datetime">Tarih & Saat</dt>
+                        <dd id="sum-datetime">20:00</dd>
+                    </div>
+                    <div>
+                        <dt data-i18n="sum_lbl_zone">Alan</dt>
+                        <dd id="sum-zone">Ana Salon</dd>
+                    </div>
+                </dl>
+
+                <div class="res-info-box">
+                    <p data-i18n="res_info">Çalışma saatleri 20:00 – 04:00, son rezervasyon 02:30’dur. Rezervasyonlar 15 dakika süreyle korunur; VIP Loca ve 8+ kişilik masalarda telefonla teyit alınır.</p>
+                </div>
+
+                <div id="res-confirmation" class="res-confirmation" hidden>
+                    <strong data-i18n="res_confirmed_title">Talep Kaydedildi</strong>
+                    <p id="res-code-text"></p>
+                </div>
+            </aside>
+        </section>
+    </main>
+
+    <hr>
+
+    <footer>
+        <p data-i18n="footer_copy">© 2026 Vissolante — Tüm hakları saklıdır.</p>
+    </footer>
+
+    <script>
+        (function () {
+            const STORAGE_KEY = "vissolante_lang";
+
+            const dict = {
+                tr: {
+                    page_title: "Rezervasyon — Vissolante",
+                    back_home: "← Ana Sayfaya Dön",
+                    nav_home: "Ana Sayfa",
+                    nav_menu: "Menü",
+                    nav_res: "Rezervasyon",
+                    nav_about: "Hakkımızda",
+                    nav_contact: "İletişim",
+                    res_title: "Rezervasyon",
+                    res_subtitle: "Vissolante yalnızca Cuma günleri 20:00 – 04:00 saatleri arasında açıktır. Son masa rezervasyonu 02:30’dur.",
+                    lbl_guests: "Kişi Sayısı",
+                    guest_2: "2 Kişi",
+                    guest_4: "4 Kişi",
+                    guest_6: "6 Kişi",
+                    guest_8: "8+ VIP",
+                    lbl_date: "Tarih (Yalnızca Cuma)",
+                    lbl_time: "Saat",
+                    lbl_zone: "Alan Tercihi",
+                    zone_main: "Ana Salon",
+                    zone_terrace: "Teras",
+                    zone_vip: "VIP Loca",
+                    lbl_name: "Ad Soyad",
+                    ph_name: "Örn. Aylin Kaya",
+                    lbl_phone: "Telefon",
+                    lbl_note: "Özel Not (Alerji, kutlama)",
+                    ph_note: "İsteğe bağlı notunuz...",
+                    btn_submit: "Rezervasyon Talebi Oluştur",
+                    sum_tag: "Seçim Özeti",
+                    sum_heading: "Masa Bilgileri",
+                    sum_lbl_guests: "Misafir",
+                    sum_lbl_datetime: "Tarih & Saat",
+                    sum_lbl_zone: "Alan",
+                    res_info: "Çalışma saatleri 20:00 – 04:00, son rezervasyon 02:30’dur. Rezervasyonlar 15 dakika süreyle korunur; VIP Loca ve 8+ kişilik masalarda telefonla teyit alınır.",
+                    res_confirmed_title: "Talep Kaydedildi",
+                    no_date: "Tarih seçilmedi",
+                    err_fields: "Lütfen tarih, ad soyad ve geçerli bir telefon numarası girin.",
+                    err_friday: "Rezervasyonlar yalnızca Cuma günleri için alınmaktadır.",
+                    err_time: "Rezervasyon saatleri 20:00 – 02:30 aralığındadır.",
+                    ref_prefix: "Referans",
+                    footer_copy: "© 2026 Vissolante — Tüm hakları saklıdır."
+                },
+                en: {
+                    page_title: "Reservations — Vissolante",
+                    back_home: "← Back to Home",
+                    nav_home: "Home",
+                    nav_menu: "Menu",
+                    nav_res: "Reservations",
+                    nav_about: "About Us",
+                    nav_contact: "Contact",
+                    res_title: "Reservations",
+                    res_subtitle: "Vissolante is open exclusively on Fridays from 20:00 to 04:00. Last seating is at 02:30.",
+                    lbl_guests: "Party Size",
+                    guest_2: "2 Guests",
+                    guest_4: "4 Guests",
+                    guest_6: "6 Guests",
+                    guest_8: "8+ VIP",
+                    lbl_date: "Date (Fridays Only)",
+                    lbl_time: "Time",
+                    lbl_zone: "Seating Area",
+                    zone_main: "Main Hall",
+                    zone_terrace: "Terrace",
+                    zone_vip: "VIP Lounge",
+                    lbl_name: "Full Name",
+                    ph_name: "e.g. Aylin Kaya",
+                    lbl_phone: "Phone",
+                    lbl_note: "Special Note (Allergies, celebration)",
+                    ph_note: "Optional note...",
+                    btn_submit: "Request Reservation",
+                    sum_tag: "Selection Summary",
+                    sum_heading: "Table Details",
+                    sum_lbl_guests: "Guests",
+                    sum_lbl_datetime: "Date & Time",
+                    sum_lbl_zone: "Area",
+                    res_info: "Hours are 20:00 – 04:00, last reservation at 02:30. Tables are held for 15 minutes; VIP Lounge and 8+ guest bookings are confirmed by phone.",
+                    res_confirmed_title: "Request Saved",
+                    no_date: "No date selected",
+                    err_fields: "Please enter a date, full name, and valid phone number.",
+                    err_friday: "Reservations are accepted for Fridays only.",
+                    err_time: "Reservation hours are between 20:00 and 02:30.",
+                    ref_prefix: "Reference",
+                    footer_copy: "© 2026 Vissolante — All rights reserved."
+                }
+            };
+
+            const GUEST_KEYS = { "2": "guest_2", "4": "guest_4", "6": "guest_6", "8+": "guest_8" };
+            const ZONE_KEYS = { "Ana Salon": "zone_main", "Teras": "zone_terrace", "VIP Loca": "zone_vip" };
+
+            const ALLOWED_TIMES = [
+                "20:00", "20:30", "21:00", "21:30",
+                "22:00", "22:30", "23:00", "23:30",
+                "00:00", "00:30", "01:00", "01:30",
+                "02:00", "02:30"
+            ];
+
+            let currentLang = localStorage.getItem(STORAGE_KEY) === "en" ? "en" : "tr";
+            let guestCode = "4";
+            let zoneCode = "Ana Salon";
+            let lastPayload = null;
+
+            const dateInput = document.getElementById("res-date");
+            const timeInput = document.getElementById("res-time");
+            const nameInput = document.getElementById("res-name");
+            const phoneInput = document.getElementById("res-phone");
+            const noteInput = document.getElementById("res-note");
+            const form = document.getElementById("rezervasyon-formu");
+            const errorEl = document.getElementById("res-error");
+            const confirmBox = document.getElementById("res-confirmation");
+            const codeText = document.getElementById("res-code-text");
+
+            const sumGuests = document.getElementById("sum-guests");
+            const sumDatetime = document.getElementById("sum-datetime");
+            const sumZone = document.getElementById("sum-zone");
+
+            function populateFridays(yearsAhead = 3) {
+                const previousValue = dateInput.value;
+                const start = new Date();
+                start.setHours(0, 0, 0, 0);
+
+                const end = new Date(
+                    start.getFullYear() + yearsAhead,
+                    start.getMonth(),
+                    start.getDate()
+                );
+
+                const cursor = new Date(start);
+                const daysToFriday = (5 - cursor.getDay() + 7) % 7;
+                cursor.setDate(cursor.getDate() + daysToFriday);
+
+                const locale = currentLang === "en" ? "en-US" : "tr-TR";
+                const fmt = new Intl.DateTimeFormat(locale, {
+                    day: "2-digit",
+                    month: "long",
+                    year: "numeric",
+                    weekday: "long"
+                });
+
+                dateInput.innerHTML = "";
+                while (cursor <= end) {
+                    const y = cursor.getFullYear();
+                    const m = String(cursor.getMonth() + 1).padStart(2, "0");
+                    const d = String(cursor.getDate()).padStart(2, "0");
+                    const val = `${y}-${m}-${d}`;
+
+                    const opt = document.createElement("option");
+                    opt.value = val;
+                    opt.textContent = fmt.format(cursor);
+                    dateInput.appendChild(opt);
+
+                    cursor.setDate(cursor.getDate() + 7);
+                }
+
+                if (previousValue && dateInput.querySelector(`option[value="${previousValue}"]`)) {
+                    dateInput.value = previousValue;
+                }
+            }
+
+            function updateSummary() {
+                const t = dict[currentLang] || dict.tr;
+                sumGuests.textContent = t[GUEST_KEYS[guestCode]] || guestCode;
+                sumZone.textContent = t[ZONE_KEYS[zoneCode]] || zoneCode;
+                const d = dateInput.value || t.no_date;
+                sumDatetime.textContent = `${d} · ${timeInput.value}`;
+
+                if (lastPayload && !confirmBox.hidden) {
+                    const gTxt = t[GUEST_KEYS[lastPayload.guestCode]] || lastPayload.guestCode;
+                    const zTxt = t[ZONE_KEYS[lastPayload.zoneCode]] || lastPayload.zoneCode;
+                    codeText.textContent = `${t.ref_prefix}: ${lastPayload.refCode} — ${lastPayload.name} (${gTxt}, ${zTxt}, ${lastPayload.date} ${lastPayload.time})`;
+                }
+            }
+
+            function applyLang(lang) {
+                const t = dict[lang] || dict.tr;
+                document.documentElement.lang = lang;
+                document.title = t.page_title;
+
+                document.querySelectorAll("[data-i18n]").forEach((el) => {
+                    const key = el.dataset.i18n;
+                    if (t[key]) el.textContent = t[key];
+                });
+
+                document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+                    const key = el.dataset.i18nPlaceholder;
+                    if (t[key]) el.placeholder = t[key];
+                });
+
+                const btn = document.getElementById("lang-switch-btn");
+                if (btn) btn.textContent = lang === "tr" ? "EN" : "TR";
+
+                populateFridays(3);
+                updateSummary();
+            }
+
+            const langBtn = document.getElementById("lang-switch-btn");
+            if (langBtn) {
+                langBtn.addEventListener("click", () => {
+                    currentLang = currentLang === "tr" ? "en" : "tr";
+                    localStorage.setItem(STORAGE_KEY, currentLang);
+                    applyLang(currentLang);
+                });
+            }
+
+            const hamburgerBtn = document.getElementById("hamburger-btn");
+            const navLinks = document.getElementById("nav-links");
+
+            if (hamburgerBtn && navLinks) {
+                hamburgerBtn.addEventListener("click", function (e) {
+                    e.stopPropagation();
+                    const acikMi = navLinks.classList.toggle("acik");
+                    hamburgerBtn.setAttribute("aria-expanded", String(acikMi));
+                });
+
+                document.addEventListener("click", function (e) {
+                    if (!navLinks.contains(e.target) && !hamburgerBtn.contains(e.target)) {
+                        navLinks.classList.remove("acik");
+                        hamburgerBtn.setAttribute("aria-expanded", "false");
+                    }
+                });
+            }
+
+            function bindPills(containerId, setter) {
+                const pills = document.querySelectorAll(`#${containerId} .res-pill`);
+                pills.forEach((pill) => {
+                    pill.addEventListener("click", () => {
+                        pills.forEach((p) => p.classList.remove("active"));
+                        pill.classList.add("active");
+                        setter(pill);
+                        updateSummary();
+                    });
+                });
+            }
+
+            bindPills("guest-pills", (pill) => { guestCode = pill.dataset.guests; });
+            bindPills("zone-pills", (pill) => { zoneCode = pill.dataset.zone; });
+
+            dateInput.addEventListener("change", updateSummary);
+            timeInput.addEventListener("change", updateSummary);
+
+            applyLang(currentLang);
+
+            form.addEventListener("submit", (e) => {
+                e.preventDefault();
+                errorEl.hidden = true;
+                const t = dict[currentLang] || dict.tr;
+
+                const trimmedName = nameInput.value.trim();
+                const phoneDigits = phoneInput.value.replace(/\D/g, "");
+
+                if (!trimmedName || !dateInput.value || phoneDigits.length < 10) {
+                    errorEl.textContent = t.err_fields;
+                    errorEl.hidden = false;
+                    return;
+                }
+
+                const chosen = new Date(dateInput.value + "T00:00:00");
+                if (chosen.getDay() !== 5) {
+                    errorEl.textContent = t.err_friday;
+                    errorEl.hidden = false;
+                    return;
+                }
+
+                if (!ALLOWED_TIMES.includes(timeInput.value)) {
+                    errorEl.textContent = t.err_time;
+                    errorEl.hidden = false;
+                    return;
+                }
+
+                const refCode = "VSL-" + Math.floor(100000 + Math.random() * 900000);
+                lastPayload = {
+                    refCode,
+                    guestCode,
+                    zoneCode,
+                    date: dateInput.value,
+                    time: timeInput.value,
+                    name: trimmedName,
+                    phone: phoneInput.value.trim(),
+                    note: noteInput.value.trim()
+                };
+
+                localStorage.setItem("vissolante_last_reservation", JSON.stringify(lastPayload));
+                confirmBox.hidden = false;
+                updateSummary();
+            });
+        })();
+    </script>
+
+</body>
+</html>

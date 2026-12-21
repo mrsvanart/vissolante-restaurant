@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vissolante</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&family=Mea+Culpa&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css?v=39">
+</head>
+<body>
+
+    <header>
+        <nav class="border-ust-bant" id="ust-menu" aria-label="Ana Navigasyon">
+            <h2 class="logo">Vissolante</h2>
+            <button type="button" class="lang-switch-btn" id="lang-switch-btn" aria-label="Switch language">EN</button>
+            <button type="button" class="hamburger-btn" id="hamburger-btn" aria-label="Menüyü Aç" aria-expanded="false" aria-controls="nav-links">☰</button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="./index.html" data-i18n="nav_home">Ana Sayfa</a></li>
+                <li><a href="./menu.html" data-i18n="nav_menu">Menü</a></li>
+                <li><a href="./rezervasyon.html" data-i18n="nav_res">Rezervasyon</a></li>
+                <li><a href="./hakkimizda.html" data-i18n="nav_about">Hakkımızda</a></li>
+                <li><a href="./iletisim.html" data-i18n="nav_contact">İletişim</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero-banner" aria-label="Vissolante Vitrini">
+        <div class="hero-overlay"></div>
+    </section>
+    <div class="vissolante-alt-cubuklar" aria-hidden="true"></div>
+
+    <main class="content-area">
+        <section class="hero">
+            <h1 class="scroll-anim" data-i18n="home_hero_title">Asaletin Lezzetle Buluştuğu Yer</h1>
+            <p class="animasyon-yazi scroll-anim gecikmeli" data-i18n-html="home_hero_desc">
+                Saray mutfağının ihtişamından ilham alan imza tariflerimiz,
+                seçkin atmosferimiz ve kusursuz servis anlayışımızla
+                her misafirimizi <strong>ayrıcalıklı</strong> bir lezzet yolculuğuna davet ediyoruz.
+            </p>
+        </section>
+
+        <!-- İmza Yemeklerimiz Bölümü -->
+        <section class="imza-lezzetler-section">
+            <div class="imza-ust-bilgi">
+                <h2 class="scroll-anim" data-i18n="signature_heading">İmza Yemeklerimiz</h2>
+                <p class="scroll-anim gecikmeli"><em data-i18n="signature_subtitle">Her biri özel olarak tasarlanmış, saray mutfağının asil yorumları</em></p>
+            </div>
+
+            <div class="imza-liste">
+                <!-- 1. YEMEK -->
+                <article class="imza-yemek-kart scroll-anim">
+                    <div class="yemek-gorsel-kapsayici">
+                        <img src="./images/Solitude%20Min%C3%A9rale.jpg" alt="Solitude Minérale" loading="eager">
+                    </div>
+                    <div class="yemek-detay">
+                        <span class="sef-etiket" data-i18n="dish1_tag">Şefin Özel Seçkisi</span>
+                        <h3>Solitude Minérale</h3>
+                        <p class="yemek-aciklama" data-i18n="dish1_desc">
+                            Tavada mühürlenmiş ak balık filetosu, fırınlanmış deniz tarağı,
+                            ıstakoz eti, trüf dilimleri, havyar taneleri, çıtır dantel tuile ve
+                            özel soslukta sunulan demi-glace sos ile.
+                        </p>
+                        <span class="yemek-fiyat">145.000 ₺</span>
+                    </div>
+                </article>
+
+                <!-- 2. YEMEK -->
+                <article class="imza-yemek-kart scroll-anim gecikmeli">
+                    <div class="yemek-gorsel-kapsayici">
+                        <img src="./images/%C3%89cho%20de%20la%20Steppe.jpg" alt="Écho de la Steppe" loading="eager">
+                    </div>
+                    <div class="yemek-detay">
+                        <span class="sef-etiket" data-i18n="dish2_tag">Geleneksel İmza</span>
+                        <h3>Écho de la Steppe</h3>
+                        <p class="yemek-aciklama" data-i18n="dish2_desc">
+                            Özel marine edilmiş taze otlu kuzu pirzola, sote kuşkonmaz,
+                            brokoli filizleri, taze bezelye sürgünleri ve özel soslukta
+                            sunulan özel et suyu çektirmesi ile.
+                        </p>
+                        <span class="yemek-fiyat">110.000 ₺</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Akşam Akışı (<ol>) -->
+        <section class="gece-akisi-section">
+            <h2 class="scroll-anim" data-i18n="ritual_heading">Gece Seçkisi Akışı</h2>
+            <ol class="gece-ritueli scroll-anim gecikmeli">
+                <li data-i18n="ritual_1">Karşılama ve salon yerleşimi</li>
+                <li data-i18n="ritual_2">İlk yudum ve başlangıç sunumu</li>
+                <li data-i18n="ritual_3">İmza tabaklar ve gece finali</li>
+            </ol>
+        </section>
+
+        <!-- En Altta 4 Kutucuk Yan Yana -->
+        <section class="container">
+            <div class="kart scroll-anim">
+                <h2 data-i18n="card_menu_title">Menü</h2>
+                <p data-i18n="card_menu_desc">Saray mutfağından ilham alan özel tariflerimizi ve imza lezzetlerimizi inceleyin.</p>
+                <a href="./menu.html" data-i18n="card_menu_cta">Menüye Git →</a>
+            </div>
+
+            <div class="kart scroll-anim">
+                <h2 data-i18n="card_res_title">Rezervasyon</h2>
+                <p data-i18n="card_res_desc">Özel davetleriniz ve akşam yemekleriniz için VIP masanızı şimdiden ayırtın.</p>
+                <a href="./rezervasyon.html" data-i18n="card_res_cta">Rezervasyon Yap →</a>
+            </div>
+
+            <div class="kart scroll-anim">
+                <h2 data-i18n="card_about_title">Hakkımızda</h2>
+                <p data-i18n="card_about_desc">Hikayemizi, gastronomi anlayışımızı ve kraliyet standartlarımızı tanıyın.</p>
+                <a href="./hakkimizda.html" data-i18n="card_about_cta">Sayfaya Git →</a>
+            </div>
+
+            <div class="kart scroll-anim">
+                <h2 data-i18n="card_contact_title">İletişim</h2>
+                <p data-i18n="card_contact_desc">Adres bilgilerimiz, çalışma saatlerimiz ve bize ulaşabileceğiniz kanallar.</p>
+                <a href="./iletisim.html" data-i18n="card_contact_cta">Bize Ulaşın →</a>
+            </div>
+        </section>
+    </main>
+
+    <hr>
+
+    <footer>
+        <p data-i18n="footer_copy">© 2026 Vissolante — Tüm hakları saklıdır.</p>
+    </footer>
+
+    <script>
+      (function () {
+        const STORAGE_KEY = "vissolante_lang";
+
+        const dict = {
+          tr: {
+            page_title: "Vissolante",
+            nav_home: "Ana Sayfa",
+            nav_menu: "Menü",
+            nav_res: "Rezervasyon",
+            nav_about: "Hakkımızda",
+            nav_contact: "İletişim",
+            home_hero_title: "Asaletin Lezzetle Buluştuğu Yer",
+            home_hero_desc: "Saray mutfağının ihtişamından ilham alan imza tariflerimiz, seçkin atmosferimiz ve kusursuz servis anlayışımızla her misafirimizi <strong>ayrıcalıklı</strong> bir lezzet yolculuğuna davet ediyoruz.",
+            signature_heading: "İmza Yemeklerimiz",
+            signature_subtitle: "Her biri özel olarak tasarlanmış, saray mutfağının asil yorumları",
+            dish1_tag: "Şefin Özel Seçkisi",
+            dish1_desc: "Tavada mühürlenmiş ak balık filetosu, fırınlanmış deniz tarağı, ıstakoz eti, trüf dilimleri, havyar taneleri, çıtır dantel tuile ve özel soslukta sunulan demi-glace sos ile.",
+            dish2_tag: "Geleneksel İmza",
+            dish2_desc: "Özel marine edilmiş taze otlu kuzu pirzola, sote kuşkonmaz, brokoli filizleri, taze bezelye sürgünleri ve özel soslukta sunulan özel et suyu çektirmesi ile.",
+            ritual_heading: "Gece Seçkisi Akışı",
+            ritual_1: "Karşılama ve salon yerleşimi",
+            ritual_2: "İlk yudum ve başlangıç sunumu",
+            ritual_3: "İmza tabaklar ve gece finali",
+            card_menu_title: "Menü",
+            card_menu_desc: "Saray mutfağından ilham alan özel tariflerimizi ve imza lezzetlerimizi inceleyin.",
+            card_menu_cta: "Menüye Git →",
+            card_res_title: "Rezervasyon",
+            card_res_desc: "Özel davetleriniz ve akşam yemekleriniz için VIP masanızı şimdiden ayırtın.",
+            card_res_cta: "Rezervasyon Yap →",
+            card_about_title: "Hakkımızda",
+            card_about_desc: "Hikayemizi, gastronomi anlayışımızı ve kraliyet standartlarımızı tanıyın.",
+            card_about_cta: "Sayfaya Git →",
+            card_contact_title: "İletişim",
+            card_contact_desc: "Adres bilgilerimiz, çalışma saatlerimiz ve bize ulaşabileceğiniz kanallar.",
+            card_contact_cta: "Bize Ulaşın →",
+            footer_copy: "© 2026 Vissolante — Tüm hakları saklıdır."
+          },
+          en: {
+            page_title: "Vissolante",
+            nav_home: "Home",
+            nav_menu: "Menu",
+            nav_res: "Reservations",
+            nav_about: "About Us",
+            nav_contact: "Contact",
+            home_hero_title: "Where Nobility Meets Taste",
+            home_hero_desc: "Inspired by the grandeur of palace cuisine, our signature recipes, refined ambiance, and composed service invite every guest on a <strong>privileged</strong> culinary journey.",
+            signature_heading: "Signature Creations",
+            signature_subtitle: "Each crafted as a regal interpretation of palace cuisine",
+            dish1_tag: "Chef’s Selection",
+            dish1_desc: "Pan-seared whitefish fillet, roasted scallops, lobster, black truffle slices, caviar pearls, crisp lace tuile, and demi-glace served in a dedicated sauce vessel.",
+            dish2_tag: "Heritage Signature",
+            dish2_desc: "Herb-marinated rack of lamb, sautéed asparagus, broccoli shoots, tender pea tendrils, and a slow-reduced jus served in a dedicated sauce vessel.",
+            ritual_heading: "Evening Rhythm",
+            ritual_1: "Arrival and dining room seating",
+            ritual_2: "Opening pour and first course",
+            ritual_3: "Signature plates and finale",
+            card_menu_title: "Menu",
+            card_menu_desc: "Explore our recipes inspired by palace gastronomy and signature creations.",
+            card_menu_cta: "Go to Menu →",
+            card_res_title: "Reservations",
+            card_res_desc: "Reserve your VIP table in advance for private evenings and gatherings.",
+            card_res_cta: "Book a Table →",
+            card_about_title: "About Us",
+            card_about_desc: "Discover our story, culinary philosophy, and house standards.",
+            card_about_cta: "Visit Page →",
+            card_contact_title: "Contact",
+            card_contact_desc: "Location details, opening hours, and direct ways to reach us.",
+            card_contact_cta: "Get in Touch →",
+            footer_copy: "© 2026 Vissolante — All rights reserved."
+          }
+        };
+
+        let currentLang = localStorage.getItem(STORAGE_KEY) === "en" ? "en" : "tr";
+
+        function applyLang(lang) {
+          const t = dict[lang] || dict.tr;
+          document.documentElement.lang = lang;
+          document.title = t.page_title;
+
+          document.querySelectorAll("[data-i18n]").forEach((el) => {
+            const key = el.dataset.i18n;
+            if (t[key]) el.textContent = t[key];
+          });
+
+          document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+            const key = el.dataset.i18nHtml;
+            if (t[key]) el.innerHTML = t[key];
+          });
+
+          const btn = document.getElementById("lang-switch-btn");
+          if (btn) btn.textContent = lang === "tr" ? "EN" : "TR";
+        }
+
+        applyLang(currentLang);
+
+        const langBtn = document.getElementById("lang-switch-btn");
+        if (langBtn) {
+          langBtn.addEventListener("click", () => {
+            currentLang = currentLang === "tr" ? "en" : "tr";
+            localStorage.setItem(STORAGE_KEY, currentLang);
+            applyLang(currentLang);
+          });
+        }
+
+        const hamburgerBtn = document.getElementById("hamburger-btn");
+        const navLinks = document.getElementById("nav-links");
+
+        if (hamburgerBtn && navLinks) {
+          hamburgerBtn.addEventListener("click", () => {
+            const acikMi = navLinks.classList.toggle("acik");
+            hamburgerBtn.setAttribute("aria-expanded", String(acikMi));
+          });
+
+          document.addEventListener("click", (e) => {
+            if (!navLinks.contains(e.target) && !hamburgerBtn.contains(e.target)) {
+              navLinks.classList.remove("acik");
+              hamburgerBtn.setAttribute("aria-expanded", "false");
+            }
+          });
+        }
+
+        document.querySelectorAll("img[data-src]").forEach((img) => {
+          const cleanPath = img.dataset.src.replace(/^\.?\//, "");
+          const finalPath = cleanPath.startsWith("images/") ? cleanPath : "images/" + cleanPath;
+          img.src = "./" + encodeURI(finalPath);
+        });
+
+        const animItems = document.querySelectorAll(".scroll-anim");
+
+        const revealItem = (el) => {
+          el.classList.add("gorundu");
+        };
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                revealItem(entry.target);
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          {
+            threshold: 0.05,
+            rootMargin: "0px 0px 40px 0px"
+          }
+        );
+
+        animItems.forEach((el) => observer.observe(el));
+
+        const checkVisibleFallback = () => {
+          const vh = window.innerHeight || document.documentElement.clientHeight;
+          animItems.forEach((el) => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < vh * 0.92) {
+              revealItem(el);
+              observer.unobserve(el);
+            }
+          });
+        };
+
+        checkVisibleFallback();
+        window.addEventListener("scroll", checkVisibleFallback, { passive: true });
+        window.addEventListener("resize", checkVisibleFallback, { passive: true });
+      })();
+    </script>
+
+</body>
+</html>
