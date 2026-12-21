@@ -1602,3 +1602,9 @@ main {
     width: 100%;
   }
 }
+
+.menu-visual-card img {
+    max-height: 400px !important;
+    width: auto !important;
+    max-width: 100% !important;
+    object-fit: contain !important;
