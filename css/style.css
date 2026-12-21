@@ -1,6 +1,4 @@
-/* Vissolante — Temizlenmiş ve Sıralanmış style.css */
 
-/* 1. Temel & Tipografi */
 *,
 *::before,
 *::after {
@@ -55,7 +53,6 @@ footer {
   font-size: 0.92rem;
 }
 
-/* 2. Üst Navigasyon & Bantlar */
 .navbar {
   background-color: #5c1424;
   border-bottom: 1px solid rgba(245, 215, 142, 0.35);
@@ -275,8 +272,6 @@ footer {
   background-position: center;
   background-size: 60px 14px;
 }
-
-/* 3. Hero Banner & Dalga Çubuğu */
 .hero-banner {
   width: 100%;
   height: calc(100vh - 85px);
@@ -360,7 +355,7 @@ footer {
   animation: vissolanteCubukSag 5s linear infinite;
 }
 
-/* 4. Genel İçerik Alanı & Ana Sayfa Blokları */
+
 .content-area,
 main {
   background-color: #1d0107;
@@ -515,7 +510,6 @@ main {
   text-decoration: underline;
 }
 
-/* 5. İmza Lezzetler & Gece Seçkisi Akışı */
 .imza-lezzetler-section {
   max-width: 1200px;
   margin: 80px auto 96px auto !important;
@@ -662,7 +656,6 @@ main {
   color: #f5d78e;
 }
 
-/* 6. Menü Sayfası (Halkalı Kapsül, Statik Kart Gridi & Marquee) */
 .menu-page-main {
   min-height: 75vh;
 }
@@ -878,7 +871,6 @@ section#menu-vitrin,
   display: none !important;
 }
 
-/* Menü Listeleri (JS'siz Statik Kart Gridi) */
 .menu-static-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -1215,7 +1207,6 @@ section#menu-vitrin,
   cursor: pointer;
 }
 
-/* 8. Hakkımızda Sayfası */
 .about-page-main {
   min-height: 75vh;
 }
@@ -1474,8 +1465,6 @@ section#menu-vitrin,
   font-size: 0.9rem;
   text-align: center;
 }
-
-/* 10. Scroll Animasyonu & Keyframes */
 .scroll-anim {
   opacity: 0;
   transform: translateY(42px);
@@ -1606,8 +1595,6 @@ section#menu-vitrin,
 }
 
 
-/* MENÜ GÖRSELİ BOYUT DÜZELTMESİ */
-
 body .content-area #menu-vitrin.menu-visual-stage {
     display: flex !important;
     justify-content: center !important;
@@ -1640,4 +1627,28 @@ body .content-area #menu-vitrin #menu-category-image {
     margin: 0 auto !important;
     transform: none !important;
     animation: none !important;
+}
+
+
+section#menu-vitrin,
+.menu-visual-stage {
+  max-width: 700px !important;
+  overflow: visible !important;
+}
+
+.menu-visual-card {
+  height: auto !important;
+  max-height: none !important;
+  max-width: 700px !important;
+  overflow: visible !important;
+}
+
+.menu-visual-card img,
+#menu-category-image {
+  width: 100% !important;
+  max-width: 700px !important;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  object-position: center !important;
 }
