@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&family=Mea+Culpa&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="./css/style.css?v=42">
+    <link rel="stylesheet" href="./css/style.css?v=43">
 </head>
 
 <body>
@@ -24,7 +24,8 @@
 
         <button type="button" class="lang-switch-btn" id="lang-switch-btn" aria-label="Switch language">EN</button>
 
-        <button type="button" class="hamburger-btn" id="hamburger-btn" aria-label="Menüyü Aç" aria-expanded="false" aria-controls="nav-links">☰</button>
+        <button type="button" class="hamburger-btn" id="hamburger-btn"
+            aria-label="Menüyü Aç" aria-expanded="false" aria-controls="nav-links">☰</button>
 
         <ul class="nav-links" id="nav-links">
             <li><a href="./index.html" data-i18n="nav_home">Ana Sayfa</a></li>
@@ -49,7 +50,9 @@
                 <span class="vissolante-halka-3d" aria-hidden="true"></span>
 
                 <figure class="vissolante-cerceve-ic">
-                    <img src="./images/m.jpeg" alt="Vissolante menü sunum kapağı" loading="eager">
+                    <img src="./images/m.jpeg"
+                        alt="Vissolante menü sunum kapağı"
+                        loading="eager">
                 </figure>
 
                 <figcaption data-i18n="hero_caption">Vissolante · Gece Seçkisi</figcaption>
@@ -72,8 +75,8 @@
             </button>
 
             <button type="button" class="menu-tab-btn"
-                data-image="./images/Arasicaklar.jpg"
-                data-fallback="./images/arasicaklar.jpg"
+                data-image="./images/arasicaklar.jpg"
+                data-fallback="./images/Arasicaklar.jpg"
                 data-label="Ara Sıcaklar"
                 data-i18n="tab_warm_starters"
                 role="tab"
@@ -242,269 +245,317 @@
     </footer>
 
     <script>
+    (function () {
 
-        (function () {
+        "use strict";
 
-            const STORAGE_KEY = "vissolante_lang";
+        const STORAGE_KEY = "vissolante_lang";
 
-            const dict = {
+        const dict = {
 
-                tr: {
-                    page_title: "Menü — Vissolante",
-                    back_home: "← Ana Sayfaya Dön",
-                    nav_home: "Ana Sayfa",
-                    nav_menu: "Menü",
-                    nav_res: "Rezervasyon",
-                    nav_about: "Hakkımızda",
-                    nav_contact: "İletişim",
-                    menu_title: "Menü",
-                    hero_caption: "Vissolante · Gece Seçkisi",
-                    tab_starters: "Başlangıçlar",
-                    tab_warm_starters: "Ara Sıcaklar",
-                    tab_mains: "Ana Yemekler",
-                    tab_desserts: "Tatlılar",
-                    tab_drinks: "İçecekler & Kokteyller",
-                    marquee_heading: "Gece Seçkisi",
-                    alt_suffix: "menü görseli",
-                    footer_copy: "© 2026 Vissolante — Tüm hakları saklıdır."
-                },
+            tr: {
+                page_title: "Menü — Vissolante",
+                back_home: "← Ana Sayfaya Dön",
+                nav_home: "Ana Sayfa",
+                nav_menu: "Menü",
+                nav_res: "Rezervasyon",
+                nav_about: "Hakkımızda",
+                nav_contact: "İletişim",
+                menu_title: "Menü",
+                hero_caption: "Vissolante · Gece Seçkisi",
+                tab_starters: "Başlangıçlar",
+                tab_warm_starters: "Ara Sıcaklar",
+                tab_mains: "Ana Yemekler",
+                tab_desserts: "Tatlılar",
+                tab_drinks: "İçecekler & Kokteyller",
+                marquee_heading: "Gece Seçkisi",
+                alt_suffix: "menü görseli",
+                footer_copy: "© 2026 Vissolante — Tüm hakları saklıdır."
+            },
 
-                en: {
-                    page_title: "Menu — Vissolante",
-                    back_home: "← Back to Home",
-                    nav_home: "Home",
-                    nav_menu: "Menu",
-                    nav_res: "Reservations",
-                    nav_about: "About Us",
-                    nav_contact: "Contact",
-                    menu_title: "Menu",
-                    hero_caption: "Vissolante · Night Selection",
-                    tab_starters: "Starters",
-                    tab_warm_starters: "Warm Starters",
-                    tab_mains: "Mains",
-                    tab_desserts: "Desserts",
-                    tab_drinks: "Drinks & Cocktails",
-                    marquee_heading: "Night Selection",
-                    alt_suffix: "menu visual",
-                    footer_copy: "© 2026 Vissolante — All rights reserved."
-                }
-
-            };
-
-            let currentLang = localStorage.getItem(STORAGE_KEY) === "en" ? "en" : "tr";
-
-            const buttons = Array.from(document.querySelectorAll(".menu-tab-btn"));
-            const imageEl = document.getElementById("menu-category-image");
-
-            let currentLabel = "Başlangıçlar";
-            let currentFallback = "";
-            let triedFallback = false;
-            let fadeTimer = null;
-
-            function buildSrc(fileName) {
-
-                const cleanPath = (fileName || "").replace(/^\.?\//, "");
-
-                const finalPath = cleanPath.startsWith("images/")
-                    ? cleanPath
-                    : "images/" + cleanPath;
-
-                return "./" + encodeURI(finalPath);
-
+            en: {
+                page_title: "Menu — Vissolante",
+                back_home: "← Back to Home",
+                nav_home: "Home",
+                nav_menu: "Menu",
+                nav_res: "Reservations",
+                nav_about: "About Us",
+                nav_contact: "Contact",
+                menu_title: "Menu",
+                hero_caption: "Vissolante · Night Selection",
+                tab_starters: "Starters",
+                tab_warm_starters: "Warm Starters",
+                tab_mains: "Mains",
+                tab_desserts: "Desserts",
+                tab_drinks: "Drinks & Cocktails",
+                marquee_heading: "Night Selection",
+                alt_suffix: "menu visual",
+                footer_copy: "© 2026 Vissolante — All rights reserved."
             }
 
-            function setMenuImage(fileName, label, fallbackName) {
+        };
 
-                if (!imageEl) return;
+        let currentLang = "tr";
 
-                currentLabel = label || currentLabel;
-                currentFallback = fallbackName || "";
-                triedFallback = false;
+        try {
+            currentLang = localStorage.getItem(STORAGE_KEY) === "en" ? "en" : "tr";
+        } catch (error) {
+            currentLang = "tr";
+        }
 
-                const t = dict[currentLang] || dict.tr;
+        const buttons = Array.from(document.querySelectorAll(".menu-tab-btn"));
+        const imageEl = document.getElementById("menu-category-image");
 
+        let currentLabel = "Başlangıçlar";
+        let currentFallback = "";
+        let triedFallback = false;
+        let fadeTimer = null;
+
+        /*
+           Görsel yolu düzenleme:
+           Türkçe karakter ve boşluk içeren dosya adlarını
+           güvenli şekilde URL formatına dönüştürür.
+        */
+
+        function buildSrc(fileName) {
+
+            if (!fileName) return "";
+
+            const cleanPath = fileName
+                .replace(/\\/g, "/")
+                .replace(/^\.?\//, "");
+
+            const encodedPath = cleanPath
+                .split("/")
+                .map(part => encodeURIComponent(part))
+                .join("/");
+
+            return "./" + encodedPath;
+        }
+
+        function setMenuImage(fileName, label, fallbackName) {
+
+            if (!imageEl) return;
+
+            currentLabel = label || currentLabel;
+            currentFallback = fallbackName || "";
+            triedFallback = false;
+
+            const t = dict[currentLang] || dict.tr;
+
+            imageEl.alt = `${currentLabel} ${t.alt_suffix}`;
+
+            clearTimeout(fadeTimer);
+
+            imageEl.style.opacity = "0.5";
+
+            const nextSrc = buildSrc(fileName);
+
+            fadeTimer = setTimeout(() => {
+                imageEl.src = nextSrc;
+            }, 30);
+        }
+
+        /*
+           Dil değiştirme
+        */
+
+        function applyLang(lang) {
+
+            const t = dict[lang] || dict.tr;
+
+            document.documentElement.lang = lang;
+            document.title = t.page_title;
+
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+
+                const key = el.dataset.i18n;
+
+                if (t[key] !== undefined) {
+                    el.textContent = t[key];
+                }
+
+            });
+
+            if (imageEl && currentLabel) {
                 imageEl.alt = `${currentLabel} ${t.alt_suffix}`;
-
-                clearTimeout(fadeTimer);
-
-                imageEl.style.opacity = "0.75";
-
-                const nextSrc = buildSrc(fileName);
-
-                fadeTimer = setTimeout(() => {
-                    imageEl.src = nextSrc;
-                }, 30);
-
             }
 
-            function applyLang(lang) {
+            const btn = document.getElementById("lang-switch-btn");
 
-                const t = dict[lang] || dict.tr;
-
-                document.documentElement.lang = lang;
-                document.title = t.page_title;
-
-                document.querySelectorAll("[data-i18n]").forEach((el) => {
-
-                    const key = el.dataset.i18n;
-
-                    if (t[key] !== undefined) {
-                        el.textContent = t[key];
-                    }
-
-                });
-
-                if (imageEl && currentLabel) {
-                    imageEl.alt = `${currentLabel} ${t.alt_suffix}`;
-                }
-
-                const btn = document.getElementById("lang-switch-btn");
-
-                if (btn) {
-                    btn.textContent = lang === "tr" ? "EN" : "TR";
-                }
-
+            if (btn) {
+                btn.textContent = lang === "tr" ? "EN" : "TR";
             }
 
-            applyLang(currentLang);
+        }
 
-            const langBtn = document.getElementById("lang-switch-btn");
+        applyLang(currentLang);
 
-            if (langBtn) {
+        const langBtn = document.getElementById("lang-switch-btn");
 
-                langBtn.addEventListener("click", () => {
+        if (langBtn) {
 
-                    currentLang = currentLang === "tr" ? "en" : "tr";
+            langBtn.addEventListener("click", () => {
 
+                currentLang = currentLang === "tr" ? "en" : "tr";
+
+                try {
                     localStorage.setItem(STORAGE_KEY, currentLang);
+                } catch (error) {
+                    // Depolama kapalıysa dil değiştirme yine çalışır.
+                }
 
-                    applyLang(currentLang);
+                applyLang(currentLang);
+
+            });
+
+        }
+
+        /*
+           Hamburger menü
+        */
+
+        const hamburgerBtn = document.getElementById("hamburger-btn");
+        const navLinks = document.getElementById("nav-links");
+
+        if (hamburgerBtn && navLinks) {
+
+            hamburgerBtn.addEventListener("click", function (e) {
+
+                e.stopPropagation();
+
+                const acikMi = navLinks.classList.toggle("acik");
+
+                hamburgerBtn.setAttribute("aria-expanded", String(acikMi));
+
+            });
+
+            document.addEventListener("click", function (e) {
+
+                if (!navLinks.contains(e.target) && !hamburgerBtn.contains(e.target)) {
+
+                    navLinks.classList.remove("acik");
+
+                    hamburgerBtn.setAttribute("aria-expanded", "false");
+
+                }
+
+            });
+
+            navLinks.querySelectorAll("a").forEach(link => {
+
+                link.addEventListener("click", () => {
+
+                    navLinks.classList.remove("acik");
+                    hamburgerBtn.setAttribute("aria-expanded", "false");
 
                 });
 
-            }
+            });
 
-            const hamburgerBtn = document.getElementById("hamburger-btn");
-            const navLinks = document.getElementById("nav-links");
+        }
 
-            if (hamburgerBtn && navLinks) {
+        /*
+           Menü kategori görselleri
+        */
 
-                hamburgerBtn.addEventListener("click", function (e) {
+        if (buttons.length && imageEl) {
 
-                    e.stopPropagation();
+            imageEl.addEventListener("load", () => {
+                imageEl.style.opacity = "1";
+            });
 
-                    const acikMi = navLinks.classList.toggle("acik");
+            imageEl.addEventListener("error", () => {
 
-                    hamburgerBtn.setAttribute("aria-expanded", String(acikMi));
+                if (!triedFallback && currentFallback) {
 
-                });
+                    triedFallback = true;
 
-                document.addEventListener("click", function (e) {
+                    imageEl.src = buildSrc(currentFallback);
 
-                    if (!navLinks.contains(e.target) && !hamburgerBtn.contains(e.target)) {
+                } else {
 
-                        navLinks.classList.remove("acik");
-
-                        hamburgerBtn.setAttribute("aria-expanded", "false");
-
-                    }
-
-                });
-
-            }
-
-            if (buttons.length && imageEl) {
-
-                imageEl.addEventListener("load", () => {
                     imageEl.style.opacity = "1";
-                });
 
-                imageEl.addEventListener("error", () => {
+                    console.error("Menü görseli yüklenemedi:", imageEl.src);
 
-                    if (!triedFallback && currentFallback) {
+                }
 
-                        triedFallback = true;
+            });
 
-                        imageEl.src = buildSrc(currentFallback);
+            buttons.forEach(btn => {
 
-                        imageEl.style.opacity = "1";
+                btn.addEventListener("click", () => {
 
-                    } else {
+                    buttons.forEach(b => {
 
-                        imageEl.style.opacity = "1";
-
-                    }
-
-                });
-
-                buttons.forEach((btn) => {
-
-                    btn.addEventListener("click", () => {
-
-                        buttons.forEach((b) => {
-
-                            b.classList.remove("active");
-
-                            b.setAttribute("aria-selected", "false");
-
-                        });
-
-                        btn.classList.add("active");
-
-                        btn.setAttribute("aria-selected", "true");
-
-                        setMenuImage(
-                            btn.dataset.image,
-                            btn.dataset.label,
-                            btn.dataset.fallback
-                        );
+                        b.classList.remove("active");
+                        b.setAttribute("aria-selected", "false");
 
                     });
 
-                });
-
-                const activeBtn = buttons.find((b) => b.classList.contains("active")) || buttons[0];
-
-                if (activeBtn) {
+                    btn.classList.add("active");
+                    btn.setAttribute("aria-selected", "true");
 
                     setMenuImage(
-                        activeBtn.dataset.image,
-                        activeBtn.dataset.label,
-                        activeBtn.dataset.fallback
+                        btn.dataset.image,
+                        btn.dataset.label,
+                        btn.dataset.fallback
                     );
-
-                }
-
-            }
-
-            const track = document.getElementById("vissolante-marquee-track");
-
-            if (track && !track.dataset.cloned) {
-
-                const originalCards = Array.from(track.children);
-
-                originalCards.forEach((card) => {
-
-                    const clone = card.cloneNode(true);
-
-                    clone.setAttribute("aria-hidden", "true");
-
-                    const img = clone.querySelector("img");
-
-                    if (img) img.alt = "";
-
-                    track.appendChild(clone);
 
                 });
 
-                track.dataset.cloned = "true";
+            });
+
+            const activeBtn = buttons.find(
+                b => b.classList.contains("active")
+            ) || buttons[0];
+
+            if (activeBtn) {
+
+                setMenuImage(
+                    activeBtn.dataset.image,
+                    activeBtn.dataset.label,
+                    activeBtn.dataset.fallback
+                );
 
             }
 
-        })();
+        }
 
+        /*
+           Gece Seçkisi galerisini çoğaltarak
+           kesintisiz kayan galeri oluşturma
+        */
+
+        const track = document.getElementById("vissolante-marquee-track");
+
+        if (track && !track.dataset.cloned) {
+
+            const originalCards = Array.from(track.children);
+
+            originalCards.forEach(card => {
+
+                const clone = card.cloneNode(true);
+
+                clone.setAttribute("aria-hidden", "true");
+
+                const img = clone.querySelector("img");
+
+                if (img) {
+                    img.alt = "";
+                }
+
+                track.appendChild(clone);
+
+            });
+
+            track.dataset.cloned = "true";
+
+        }
+
+    })();
     </script>
 
 </body>
 </html>
-```
